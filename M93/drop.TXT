@@ -1,0 +1,39 @@
+SQL> SELECT *
+  2  FROM CUSTOMERS;
+
+CID   CNAME                    C_PHNO C_LOC                                     
+----- -------------------- ---------- --------------------                      
+CUS01 MANOHITHA            9949889458 HYD                                       
+CUSO2 AKSHITH              7032666341 MUM                                       
+
+SQL> DROP TABLE CUSTOMERS;
+DROP TABLE CUSTOMERS
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys 
+
+
+SQL> DROP TABLE CUSTOMERS;
+DROP TABLE CUSTOMERS
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys 
+
+
+SQL> DROP TABLE PRODUCT;
+
+Table dropped.
+
+SQL> DROP TABLE CUSTOMERS;
+
+Table dropped.
+
+SQL> PURGE TABLE CUSTOMERS;
+
+Table purged.
+
+SQL> PURGE TABLE PRODUCT;
+
+Table purged.
+
+SQL> SPOOL OFF

@@ -1,0 +1,180 @@
+SQL>  CREATE TABLE CUSTOMER
+  2   (
+  3   CID CHAR(5) PRIMARY KEY,
+  4   CNAME VARCHAR(20) NOT NULL,
+  5   C_PHNO NUMBER(10) UNIQUE NOT NULL CHECK(LENGTH(C_PHNO)=10),
+  6   C_LOC VARCHAR(20) NOT NULL
+  7   );
+ CREATE TABLE CUSTOMER
+              *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> 
+SQL>  CREATE TABLE PRODUCT
+  2   (
+  3   PID CHAR(5) PRIMARY KEY,
+  4   PNAME VARCHAR(20) NOT NULL,
+  5   PRICE NUMBER(9,3) NOT NULL CHECK(PRICE>0),
+  6   CID CHAR(5) REFERENCES CUSTOMER(CID)
+  7   );
+ CREATE TABLE PRODUCT
+              *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> DESC CUSTOMER;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CID                                       NOT NULL CHAR(5)
+ CNAME                                     NOT NULL VARCHAR2(20)
+ C_PHNO                                    NOT NULL NUMBER(10)
+ C_LOC                                     NOT NULL VARCHAR2(20)
+
+SQL> DESC PRODUCT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ PID                                       NOT NULL CHAR(5)
+ PNAME                                     NOT NULL VARCHAR2(20)
+ PRICE                                     NOT NULL NUMBER(9,3)
+ CID                                                CHAR(5)
+
+SQL> ADD TABLE CUSTOMER
+SP2-0734: unknown command beginning "ADD TABLE ..." - rest of line ignored.
+SQL> ALTER TABLE CUSTOMER
+  2  ADD C_MAIL_ID VARCHAR(30) UNIQUE NOT NULL;
+
+Table altered.
+
+SQL> DESC CUSTOMER;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CID                                       NOT NULL CHAR(5)
+ CNAME                                     NOT NULL VARCHAR2(20)
+ C_PHNO                                    NOT NULL NUMBER(10)
+ C_LOC                                     NOT NULL VARCHAR2(20)
+ C_MAIL_ID                                 NOT NULL VARCHAR2(30)
+
+SQL> ALTER TABLE CUSTOMER
+  2  RENAME COLUMN C_MAIL_ID TO MAIL_ID;
+
+Table altered.
+
+SQL> DESC CUSTOMER;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CID                                       NOT NULL CHAR(5)
+ CNAME                                     NOT NULL VARCHAR2(20)
+ C_PHNO                                    NOT NULL NUMBER(10)
+ C_LOC                                     NOT NULL VARCHAR2(20)
+ MAIL_ID                                   NOT NULL VARCHAR2(30)
+
+SQL> ALTER TABLE CUSTOMER
+  2  MODIFY CNAME CHAR(20);
+
+Table altered.
+
+SQL> DESC CUSTOMER;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CID                                       NOT NULL CHAR(5)
+ CNAME                                     NOT NULL CHAR(20)
+ C_PHNO                                    NOT NULL NUMBER(10)
+ C_LOC                                     NOT NULL VARCHAR2(20)
+ MAIL_ID                                   NOT NULL VARCHAR2(30)
+
+SQL> ALTER TABLE CUSTOMER
+  2  MODIFY CNAME CHAR(20) NULL;
+
+Table altered.
+
+SQL> DESC CUSTOMER;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CID                                       NOT NULL CHAR(5)
+ CNAME                                              CHAR(20)
+ C_PHNO                                    NOT NULL NUMBER(10)
+ C_LOC                                     NOT NULL VARCHAR2(20)
+ MAIL_ID                                   NOT NULL VARCHAR2(30)
+
+SQL> ALTER TABLE CUSTOMER
+  2  DROP COLUMN MAIL_ID;
+
+Table altered.
+
+SQL> DESC CUSTOMER;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CID                                       NOT NULL CHAR(5)
+ CNAME                                              CHAR(20)
+ C_PHNO                                    NOT NULL NUMBER(10)
+ C_LOC                                     NOT NULL VARCHAR2(20)
+
+SQL> RENAME CUSTOMER TO CUSTOMERS;
+
+Table renamed.
+
+SQL> SELECT *
+  2  FROM TAB;
+
+TNAME                          TABTYPE  CLUSTERID                               
+------------------------------ ------- ----------                               
+DEPT                           TABLE                                            
+EMP                            TABLE                                            
+BONUS                          TABLE                                            
+SALGRADE                       TABLE                                            
+BUS                            TABLE                                            
+DRIVER                         TABLE                                            
+ROUTE                          TABLE                                            
+BUS_ROUTE                      TABLE                                            
+BUS_STOP                       TABLE                                            
+ROUTE_STOP                     TABLE                                            
+SCHEDULE                       TABLE                                            
+
+TNAME                          TABTYPE  CLUSTERID                               
+------------------------------ ------- ----------                               
+PASSENGER                      TABLE                                            
+TICKET                         TABLE                                            
+TICKET_HISTORY                 TABLE                                            
+FEEDBACK                       TABLE                                            
+MAINTENANCE                    TABLE                                            
+EMPLOYEE                       TABLE                                            
+EMPLOYEE_SCHEDULE              TABLE                                            
+PRODUCT                        TABLE                                            
+CUSTOMERS                      TABLE                                            
+HOSPITAL                       TABLE                                            
+DEPARTMENT                     TABLE                                            
+
+TNAME                          TABTYPE  CLUSTERID                               
+------------------------------ ------- ----------                               
+DOCTOR                         TABLE                                            
+PATIENT                        TABLE                                            
+APPOINTMENT                    TABLE                                            
+LAB                            TABLE                                            
+LAB_TEST                       TABLE                                            
+TEST_REPORT                    TABLE                                            
+PRESCRIPTION                   TABLE                                            
+MEDICINE                       TABLE                                            
+PRESCRIPTION_DETAILS           TABLE                                            
+ROOM                           TABLE                                            
+ADMISSION                      TABLE                                            
+
+TNAME                          TABTYPE  CLUSTERID                               
+------------------------------ ------- ----------                               
+BILL                           TABLE                                            
+BIN$C7ZXZ8n5Q6S9YiHUQDZ9XA==$0 TABLE                                            
+PAYMENT                        TABLE                                            
+
+36 rows selected.
+
+SQL> DESC CUSTOMERS;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CID                                       NOT NULL CHAR(5)
+ CNAME                                              CHAR(20)
+ C_PHNO                                    NOT NULL NUMBER(10)
+ C_LOC                                     NOT NULL VARCHAR2(20)
+
+SQL> SPOOL OFF

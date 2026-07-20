@@ -1,0 +1,33 @@
+SQL> CREATE INDEX IND_PAYMENT
+  2  ON PAYMENT(TOTAL_AMOUNT);
+ON PAYMENT(TOTAL_AMOUNT)
+           *
+ERROR at line 2:
+ORA-00904: "TOTAL_AMOUNT": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  CREATE INDEX IND_PAYMENT
+  2* ON PAYMENT(AMOUNT)
+SQL> /
+
+Index created.
+
+SQL> SELECT OWNER,TABLE_NAME,INDEX_NAME
+  2  FROM ALL_INDEXES
+  3  WHERE TABLE_NAME='PAYMENT';
+
+OWNER                          TABLE_NAME                                       
+------------------------------ ------------------------------                   
+INDEX_NAME                                                                      
+------------------------------                                                  
+SCOTT                          PAYMENT                                          
+SYS_C005574                                                                     
+                                                                                
+SCOTT                          PAYMENT                                          
+IND_PAYMENT                                                                     
+                                                                                
+
+SQL> SPOOL OFF

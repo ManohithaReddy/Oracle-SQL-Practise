@@ -1,0 +1,167 @@
+SQL> SELECT ENAME,DNAME
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPT.DEPTNO AND EMP.DEPTNO=20;
+
+ENAME      DNAME                                                                
+---------- --------------                                                       
+SMITH      RESEARCH                                                             
+JONES      RESEARCH                                                             
+SCOTT      RESEARCH                                                             
+ADAMS      RESEARCH                                                             
+FORD       RESEARCH                                                             
+
+SQL> SELECT ENAME,DNAME
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPT.DEPTNO AND DEPT.DEPTNO=20;
+
+ENAME      DNAME                                                                
+---------- --------------                                                       
+SMITH      RESEARCH                                                             
+JONES      RESEARCH                                                             
+SCOTT      RESEARCH                                                             
+ADAMS      RESEARCH                                                             
+FORD       RESEARCH                                                             
+
+SQL> SELECT ENAME,DNAME
+  2  FROM EMP INNER JOIN DEPT
+  3  ON EMP.DEPTNO=DEPT.DEPTNO AND EMP.DEPTNO=20;
+
+ENAME      DNAME                                                                
+---------- --------------                                                       
+SMITH      RESEARCH                                                             
+JONES      RESEARCH                                                             
+SCOTT      RESEARCH                                                             
+ADAMS      RESEARCH                                                             
+FORD       RESEARCH                                                             
+
+SQL> SELECT ENAME,LOC
+  2  FROM EMP CROSS JOIN DEPT;
+
+ENAME      LOC                                                                  
+---------- -------------                                                        
+SMITH      NEW YORK                                                             
+ALLEN      NEW YORK                                                             
+WARD       NEW YORK                                                             
+JONES      NEW YORK                                                             
+MARTIN     NEW YORK                                                             
+BLAKE      NEW YORK                                                             
+CLARK      NEW YORK                                                             
+SCOTT      NEW YORK                                                             
+KING       NEW YORK                                                             
+TURNER     NEW YORK                                                             
+ADAMS      NEW YORK                                                             
+
+ENAME      LOC                                                                  
+---------- -------------                                                        
+JAMES      NEW YORK                                                             
+FORD       NEW YORK                                                             
+MILLER     NEW YORK                                                             
+SMITH      DALLAS                                                               
+ALLEN      DALLAS                                                               
+WARD       DALLAS                                                               
+JONES      DALLAS                                                               
+MARTIN     DALLAS                                                               
+BLAKE      DALLAS                                                               
+CLARK      DALLAS                                                               
+SCOTT      DALLAS                                                               
+
+ENAME      LOC                                                                  
+---------- -------------                                                        
+KING       DALLAS                                                               
+TURNER     DALLAS                                                               
+ADAMS      DALLAS                                                               
+JAMES      DALLAS                                                               
+FORD       DALLAS                                                               
+MILLER     DALLAS                                                               
+SMITH      CHICAGO                                                              
+ALLEN      CHICAGO                                                              
+WARD       CHICAGO                                                              
+JONES      CHICAGO                                                              
+MARTIN     CHICAGO                                                              
+
+ENAME      LOC                                                                  
+---------- -------------                                                        
+BLAKE      CHICAGO                                                              
+CLARK      CHICAGO                                                              
+SCOTT      CHICAGO                                                              
+KING       CHICAGO                                                              
+TURNER     CHICAGO                                                              
+ADAMS      CHICAGO                                                              
+JAMES      CHICAGO                                                              
+FORD       CHICAGO                                                              
+MILLER     CHICAGO                                                              
+SMITH      BOSTON                                                               
+ALLEN      BOSTON                                                               
+
+ENAME      LOC                                                                  
+---------- -------------                                                        
+WARD       BOSTON                                                               
+JONES      BOSTON                                                               
+MARTIN     BOSTON                                                               
+BLAKE      BOSTON                                                               
+CLARK      BOSTON                                                               
+SCOTT      BOSTON                                                               
+KING       BOSTON                                                               
+TURNER     BOSTON                                                               
+ADAMS      BOSTON                                                               
+JAMES      BOSTON                                                               
+FORD       BOSTON                                                               
+
+ENAME      LOC                                                                  
+---------- -------------                                                        
+MILLER     BOSTON                                                               
+
+56 rows selected.
+
+SQL> SELECT ENAME,LOC
+  2  FROM EMP INNER JOIN DEPT
+  3  ON EMP.DEPTNO=DEPT.DEPTNO;
+
+ENAME      LOC                                                                  
+---------- -------------                                                        
+SMITH      DALLAS                                                               
+ALLEN      CHICAGO                                                              
+WARD       CHICAGO                                                              
+JONES      DALLAS                                                               
+MARTIN     CHICAGO                                                              
+BLAKE      CHICAGO                                                              
+CLARK      NEW YORK                                                             
+SCOTT      DALLAS                                                               
+KING       NEW YORK                                                             
+TURNER     CHICAGO                                                              
+ADAMS      DALLAS                                                               
+
+ENAME      LOC                                                                  
+---------- -------------                                                        
+JAMES      CHICAGO                                                              
+FORD       DALLAS                                                               
+MILLER     NEW YORK                                                             
+
+14 rows selected.
+
+SQL> SELECT ENAME,LOC
+  2  FROM EMP INNER JOIN DEPT
+  3  ON EMP.DEPTNO=DEPT.DEPTNO AND JOB='MANAGER';
+
+ENAME      LOC                                                                  
+---------- -------------                                                        
+JONES      DALLAS                                                               
+BLAKE      CHICAGO                                                              
+CLARK      NEW YORK                                                             
+
+SQL> SELECT ENAME,DEPT.DEPTNO,DNAME
+  2  FROM EMP INNER JOIN DEPT
+  3  ON EMP.DEPTNO=DEPT.DEPTNO AND SAL>2000;
+
+ENAME          DEPTNO DNAME                                                     
+---------- ---------- --------------                                            
+JONES              20 RESEARCH                                                  
+BLAKE              30 SALES                                                     
+CLARK              10 ACCOUNTING                                                
+SCOTT              20 RESEARCH                                                  
+KING               10 ACCOUNTING                                                
+FORD               20 RESEARCH                                                  
+
+6 rows selected.
+
+SQL> spool off

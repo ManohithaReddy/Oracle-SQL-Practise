@@ -1,0 +1,102 @@
+SQL> SELECT BUSID,NAME
+  2  FROM BUS,DRIVER
+  3  WHERE BUS.DRIVERID=DRIVER.DRIVERID;
+
+     BUSID NAME                                                                 
+---------- --------------------------------------------------                   
+         1 Ramesh                                                               
+         2 Suresh                                                               
+         3 Mahesh                                                               
+
+SQL> SELECT
+  2  FROM BUS,EMPLOYEE,SCHEDULE,EMPLOYEE_SCHEDULE
+  3  WHERE BUS.BUSID=SCHEDULE.BUSID AND SCHEDULE.SCHEDULEID=EMPLOYEE_SCHEDULE.SCHEDULEID AND EMPLOYEE_SCHEDULE.EMPLOYEEID=EMPLOYEE.EMPLOYEEID;
+FROM BUS,EMPLOYEE,SCHEDULE,EMPLOYEE_SCHEDULE
+*
+ERROR at line 2:
+ORA-00936: missing expression 
+
+
+SQL> EDIT
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM BUS,EMPLOYEE,SCHEDULE,EMPLOYEE_SCHEDULE
+  3* WHERE BUS.BUSID=SCHEDULE.BUSID AND SCHEDULE.SCHEDULEID=EMPLOYEE_SCHEDULE.SCHEDULEID AND EMPLOYEE_SCHEDULE.EMPLOYEEID=EMPLOYEE.EMPLOYEEID
+SQL> /
+
+     BUSID PLATENUMBER            CAPACITY   DRIVERID EMPLOYEEID                
+---------- -------------------- ---------- ---------- ----------                
+NAME                                                                            
+--------------------------------------------------                              
+ROLE                                               CONTACTNUMBER   SCHEDULEID   
+-------------------------------------------------- --------------- ----------   
+     BUSID    ROUTEID DEPARTURE ARRIVALTI EMPLOYEEID SCHEDULEID                 
+---------- ---------- --------- --------- ---------- ----------                 
+         1 KA01AB1234                   50        101          1                
+Kiran                                                                           
+Manager                                            9111111111               1   
+         1          1 02-APR-26 02-APR-26          1          1                 
+                                                                                
+
+     BUSID PLATENUMBER            CAPACITY   DRIVERID EMPLOYEEID                
+---------- -------------------- ---------- ---------- ----------                
+NAME                                                                            
+--------------------------------------------------                              
+ROLE                                               CONTACTNUMBER   SCHEDULEID   
+-------------------------------------------------- --------------- ----------   
+     BUSID    ROUTEID DEPARTURE ARRIVALTI EMPLOYEEID SCHEDULEID                 
+---------- ---------- --------- --------- ---------- ----------                 
+         2 KA02CD5678                   40        102          2                
+Deepa                                                                           
+Cleaner                                            9222222222               2   
+         2          2 02-APR-26 02-APR-26          2          2                 
+                                                                                
+
+     BUSID PLATENUMBER            CAPACITY   DRIVERID EMPLOYEEID                
+---------- -------------------- ---------- ---------- ----------                
+NAME                                                                            
+--------------------------------------------------                              
+ROLE                                               CONTACTNUMBER   SCHEDULEID   
+-------------------------------------------------- --------------- ----------   
+     BUSID    ROUTEID DEPARTURE ARRIVALTI EMPLOYEEID SCHEDULEID                 
+---------- ---------- --------- --------- ---------- ----------                 
+         3 KA03EF9012                   45        103          3                
+Arun                                                                            
+Technician                                         9333333333               3   
+         3          3 02-APR-26 02-APR-26          3          3                 
+                                                                                
+
+SQL> SET LINES 2000 PAGES 2000
+SQL>  SELECT *
+  2   FROM BUS,EMPLOYEE,SCHEDULE,EMPLOYEE_SCHEDULE
+  3   WHERE BUS.BUSID=SCHEDULE.BUSID AND SCHEDULE.SCHEDULEID=EMPLOYEE_SCHEDULE.SCHEDULEID AND EMPLOYE
+  4  
+SQL> SELECT *
+  2  FROM BUS,SCHEDULE,EMPLOYEE,EMPLOYEE_SCHEDULE
+  3  WHERE BUS.BUSID=SCHEDULE.BUSID AND SCHEDULE.SCHEDULEID=EMPLOYEE_SCHEDULE.SCHEDULEID AND EMPLOYEEE_SCHEDULE.EMPLOYEEID=EMPLOYEE.EMPLOYEEID;
+WHERE BUS.BUSID=SCHEDULE.BUSID AND SCHEDULE.SCHEDULEID=EMPLOYEE_SCHEDULE.SCHEDULEID AND EMPLOYEEE_SCHEDULE.EMPLOYEEID=EMPLOYEE.EMPLOYEEID
+                                                                                        *
+ERROR at line 3:
+ORA-00904: "EMPLOYEEE_SCHEDULE"."EMPLOYEEID": invalid identifier 
+
+
+SQL> EDIT
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM BUS,SCHEDULE,EMPLOYEE,EMPLOYEE_SCHEDULE
+  3* WHERE BUS.BUSID=SCHEDULE.BUSID AND SCHEDULE.SCHEDULEID=EMPLOYEE_SCHEDULE.SCHEDULEID AND EMPLOYEE_SCHEDULE.EMPLOYEEID=EMPLOYEE.EMPLOYEEID
+SQL> /
+
+     BUSID PLATENUMBER            CAPACITY   DRIVERID SCHEDULEID      BUSID    ROUTEID DEPARTURE ARRIVALTI EMPLOYEEID NAME                                               ROLE                                               CONTACTNUMBER   EMPLOYEEID SCHEDULEID                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+---------- -------------------- ---------- ---------- ---------- ---------- ---------- --------- --------- ---------- -------------------------------------------------- -------------------------------------------------- --------------- ---------- ----------                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+         1 KA01AB1234                   50        101          1          1          1 02-APR-26 02-APR-26          1 Kiran                                              Manager                                            9111111111               1          1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+         2 KA02CD5678                   40        102          2          2          2 02-APR-26 02-APR-26          2 Deepa                                              Cleaner                                            9222222222               2          2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+         3 KA03EF9012                   45        103          3          3          3 02-APR-26 02-APR-26          3 Arun                                               Technician                                         9333333333               3          3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+
+SQL> SELECT BUSID,NAME,DRIVER.DRIVERID,FARE
+  2  FROM BUS,DRIVER,TICKET
+  3  WHERE BUS
+  4  
+SQL> SPOOL OFF

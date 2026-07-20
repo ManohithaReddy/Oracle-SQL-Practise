@@ -1,0 +1,1290 @@
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE MOD(EMPNO,2)=0;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7566 JONES      MANAGER         7839 02-APR-81       2975                 
+        20                                                                      
+                                                                                
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400      
+        30                                                                      
+                                                                                
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                 
+        30                                                                      
+                                                                                
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                 
+        10                                                                      
+                                                                                
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                 
+        20                                                                      
+                                                                                
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0      
+        30                                                                      
+                                                                                
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                 
+        20                                                                      
+                                                                                
+      7900 JAMES      CLERK           7698 03-DEC-81        950                 
+        30                                                                      
+                                                                                
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                 
+        20                                                                      
+                                                                                
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                 
+        10                                                                      
+                                                                                
+
+10 rows selected.
+
+SQL> SET LINES 200 PAGES 200
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE MOD(EMPNO,2)=0;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+10 rows selected.
+
+SQL> SET LINES 200 PAGES 200
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE MOD(EMPNO,2)=1;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+
+SQL> SELECT ENAME,SAL
+  2  FROM EMP
+  3  WHERE MOD(SAL,2)=1 AND MOD(EMPNO,2)=0;
+
+ENAME             SAL                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+JONES            2975                                                                                                                                                                                   
+
+SQL> SELECT ENAME,HIREDATE,TO_CHAR(HIREDATE,'MONTH')
+  2  FROM EMP;
+
+ENAME      HIREDATE  TO_CHAR(H                                                                                                                                                                          
+---------- --------- ---------                                                                                                                                                                          
+SMITH      17-DEC-80 DECEMBER                                                                                                                                                                           
+ALLEN      20-FEB-81 FEBRUARY                                                                                                                                                                           
+WARD       22-FEB-81 FEBRUARY                                                                                                                                                                           
+JONES      02-APR-81 APRIL                                                                                                                                                                              
+MARTIN     28-SEP-81 SEPTEMBER                                                                                                                                                                          
+BLAKE      01-MAY-81 MAY                                                                                                                                                                                
+CLARK      09-JUN-81 JUNE                                                                                                                                                                               
+SCOTT      19-APR-87 APRIL                                                                                                                                                                              
+KING       17-NOV-81 NOVEMBER                                                                                                                                                                           
+TURNER     08-SEP-81 SEPTEMBER                                                                                                                                                                          
+ADAMS      23-MAY-87 MAY                                                                                                                                                                                
+JAMES      03-DEC-81 DECEMBER                                                                                                                                                                           
+FORD       03-DEC-81 DECEMBER                                                                                                                                                                           
+MILLER     23-JAN-82 JANUARY                                                                                                                                                                            
+
+14 rows selected.
+
+SQL> SELECT ENAME,HIREDATE,MONTHS_BETWEEN(HIREDATE,SYSDATE)
+  2  FROM EMP
+  3  WHERE HIREDATE>'31-DEC-1982';
+
+ENAME      HIREDATE  MONTHS_BETWEEN(HIREDATE,SYSDATE)                                                                                                                                                   
+---------- --------- --------------------------------                                                                                                                                                   
+SCOTT      19-APR-87                       -470.50833                                                                                                                                                   
+ADAMS      23-MAY-87                        -469.3793                                                                                                                                                   
+
+SQL> SELECT ENAME,HIREDATE,MONTHS_BETWEEN(HIREDATE,SYSDATE)
+  2  FROM EMP
+  3  WHERE HIREDATE>'31-DEC-1982';
+
+ENAME      HIREDATE  MONTHS_BETWEEN(HIREDATE,SYSDATE)                                                                                                                                                   
+---------- --------- --------------------------------                                                                                                                                                   
+SCOTT      19-APR-87                       -470.50835                                                                                                                                                   
+ADAMS      23-MAY-87                       -469.37931                                                                                                                                                   
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,HIREDATE,MONTHS_BETWEEN(SYSDATE,HIREDATE)
+  2  FROM EMP
+  3* WHERE HIREDATE>'31-DEC-1982'
+SQL> /
+
+ENAME      HIREDATE  MONTHS_BETWEEN(SYSDATE,HIREDATE)                                                                                                                                                   
+---------- --------- --------------------------------                                                                                                                                                   
+SCOTT      19-APR-87                       470.508357                                                                                                                                                   
+ADAMS      23-MAY-87                       469.379325                                                                                                                                                   
+
+SQL> SELECT ENAME,HIREDATE,LAST_DAY('03-DEC-1987')
+  2  FROM EMP;
+
+ENAME      HIREDATE  LAST_DAY(                                                                                                                                                                          
+---------- --------- ---------                                                                                                                                                                          
+SMITH      17-DEC-80 31-DEC-87                                                                                                                                                                          
+ALLEN      20-FEB-81 31-DEC-87                                                                                                                                                                          
+WARD       22-FEB-81 31-DEC-87                                                                                                                                                                          
+JONES      02-APR-81 31-DEC-87                                                                                                                                                                          
+MARTIN     28-SEP-81 31-DEC-87                                                                                                                                                                          
+BLAKE      01-MAY-81 31-DEC-87                                                                                                                                                                          
+CLARK      09-JUN-81 31-DEC-87                                                                                                                                                                          
+SCOTT      19-APR-87 31-DEC-87                                                                                                                                                                          
+KING       17-NOV-81 31-DEC-87                                                                                                                                                                          
+TURNER     08-SEP-81 31-DEC-87                                                                                                                                                                          
+ADAMS      23-MAY-87 31-DEC-87                                                                                                                                                                          
+JAMES      03-DEC-81 31-DEC-87                                                                                                                                                                          
+FORD       03-DEC-81 31-DEC-87                                                                                                                                                                          
+MILLER     23-JAN-82 31-DEC-87                                                                                                                                                                          
+
+14 rows selected.
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE = LAST_DAY(HIREDATE);
+
+no rows selected
+
+SQL> SELECT ENAME,HIREDATE,TO_CHAR(HIREDATE,'DAY')
+  2  FROM EMP;
+
+ENAME      HIREDATE  TO_CHAR(H                                                                                                                                                                          
+---------- --------- ---------                                                                                                                                                                          
+SMITH      17-DEC-80 WEDNESDAY                                                                                                                                                                          
+ALLEN      20-FEB-81 FRIDAY                                                                                                                                                                             
+WARD       22-FEB-81 SUNDAY                                                                                                                                                                             
+JONES      02-APR-81 THURSDAY                                                                                                                                                                           
+MARTIN     28-SEP-81 MONDAY                                                                                                                                                                             
+BLAKE      01-MAY-81 FRIDAY                                                                                                                                                                             
+CLARK      09-JUN-81 TUESDAY                                                                                                                                                                            
+SCOTT      19-APR-87 SUNDAY                                                                                                                                                                             
+KING       17-NOV-81 TUESDAY                                                                                                                                                                            
+TURNER     08-SEP-81 TUESDAY                                                                                                                                                                            
+ADAMS      23-MAY-87 SATURDAY                                                                                                                                                                           
+JAMES      03-DEC-81 THURSDAY                                                                                                                                                                           
+FORD       03-DEC-81 THURSDAY                                                                                                                                                                           
+MILLER     23-JAN-82 SATURDAY                                                                                                                                                                           
+
+14 rows selected.
+
+SQL> SELECT ENAME,HIREDATE,TO_CHAR(HIREDATE,'MM-YY')
+  2  FROM EMP;
+
+ENAME      HIREDATE  TO_CH                                                                                                                                                                              
+---------- --------- -----                                                                                                                                                                              
+SMITH      17-DEC-80 12-80                                                                                                                                                                              
+ALLEN      20-FEB-81 02-81                                                                                                                                                                              
+WARD       22-FEB-81 02-81                                                                                                                                                                              
+JONES      02-APR-81 04-81                                                                                                                                                                              
+MARTIN     28-SEP-81 09-81                                                                                                                                                                              
+BLAKE      01-MAY-81 05-81                                                                                                                                                                              
+CLARK      09-JUN-81 06-81                                                                                                                                                                              
+SCOTT      19-APR-87 04-87                                                                                                                                                                              
+KING       17-NOV-81 11-81                                                                                                                                                                              
+TURNER     08-SEP-81 09-81                                                                                                                                                                              
+ADAMS      23-MAY-87 05-87                                                                                                                                                                              
+JAMES      03-DEC-81 12-81                                                                                                                                                                              
+FORD       03-DEC-81 12-81                                                                                                                                                                              
+MILLER     23-JAN-82 01-82                                                                                                                                                                              
+
+14 rows selected.
+
+SQL> SELECT ENAME,SAL,CASE
+  2  WHEN NOT SAL=0 THEN ('AVAILABLE',SAL)
+  3  WHEN SAL=0 THEN ('NOT AVAILABLE',SAL)
+  4  END RESULT
+  5  FROM EMP;
+WHEN NOT SAL=0 THEN ('AVAILABLE',SAL)
+                                *
+ERROR at line 2:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,SAL,CASE
+  2  WHEN SAL!=0 THEN ('AVAILABLE',SAL)
+  3  WHEN SAL=0 THEN ('NOT AVAILABLE',SAL)
+  4  END RESULT
+  5* FROM EMP
+SQL> /
+WHEN SAL!=0 THEN ('AVAILABLE',SAL)
+                             *
+ERROR at line 2:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,SAL,CASE
+  2  WHEN SAL!=0 THEN ('AVAILABLE',SAL)
+  3  WHEN SAL=0 THEN ('NOT AVAILABLE',SAL)
+  4  END RESULT
+  5* FROM EMP
+SQL> /
+WHEN SAL!=0 THEN ('AVAILABLE',SAL)
+                             *
+ERROR at line 2:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,SAL,CASE
+  2  WHEN SAL!=0 THEN ('AVAILABLE',SAL)
+  3  WHEN SAL=0 THEN ('NOT AVAILABLE',SAL)
+  4  END RESULT
+  5* FROM EMP
+SQL> /
+WHEN SAL!=0 THEN ('AVAILABLE',SAL)
+                             *
+ERROR at line 2:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,SAL,CASE
+  2  WHEN SAL!=0 THEN ('AVAILABLE',SAL)
+  3  ELSE ('NOT AVAILABLE',SAL)
+  4  END RESULT
+  5* FROM EMP
+SQL> SELECT ENAME,SAL,CASE
+  2  WHEN SAL!=0 THEN('AVAILABLE')
+  3  ELSE 'NOT AVAILABLE'
+  4  END RESULT
+  5  FROM EMP;
+
+ENAME             SAL RESULT                                                                                                                                                                            
+---------- ---------- -------------                                                                                                                                                                     
+SMITH             800 AVAILABLE                                                                                                                                                                         
+ALLEN            1600 AVAILABLE                                                                                                                                                                         
+WARD             1250 AVAILABLE                                                                                                                                                                         
+JONES            2975 AVAILABLE                                                                                                                                                                         
+MARTIN           1250 AVAILABLE                                                                                                                                                                         
+BLAKE            2850 AVAILABLE                                                                                                                                                                         
+CLARK            2450 AVAILABLE                                                                                                                                                                         
+SCOTT            3000 AVAILABLE                                                                                                                                                                         
+KING             5000 AVAILABLE                                                                                                                                                                         
+TURNER           1500 AVAILABLE                                                                                                                                                                         
+ADAMS            1100 AVAILABLE                                                                                                                                                                         
+JAMES             950 AVAILABLE                                                                                                                                                                         
+FORD             3000 AVAILABLE                                                                                                                                                                         
+MILLER           1300 AVAILABLE                                                                                                                                                                         
+
+14 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,SAL,CASE
+  2  WHEN SAL!=0 THEN 'AVAILABLE'
+  3  ELSE 'NOT AVAILABLE'
+  4  END RESULT
+  5* FROM EMP
+SQL> /
+
+ENAME             SAL RESULT                                                                                                                                                                            
+---------- ---------- -------------                                                                                                                                                                     
+SMITH             800 AVAILABLE                                                                                                                                                                         
+ALLEN            1600 AVAILABLE                                                                                                                                                                         
+WARD             1250 AVAILABLE                                                                                                                                                                         
+JONES            2975 AVAILABLE                                                                                                                                                                         
+MARTIN           1250 AVAILABLE                                                                                                                                                                         
+BLAKE            2850 AVAILABLE                                                                                                                                                                         
+CLARK            2450 AVAILABLE                                                                                                                                                                         
+SCOTT            3000 AVAILABLE                                                                                                                                                                         
+KING             5000 AVAILABLE                                                                                                                                                                         
+TURNER           1500 AVAILABLE                                                                                                                                                                         
+ADAMS            1100 AVAILABLE                                                                                                                                                                         
+JAMES             950 AVAILABLE                                                                                                                                                                         
+FORD             3000 AVAILABLE                                                                                                                                                                         
+MILLER           1300 AVAILABLE                                                                                                                                                                         
+
+14 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,SAL,CASE
+  2  WHEN SAL!=0 THEN ('AVAILABLE',SAL)
+  3  ELSE 'NOT AVAILABLE'
+  4  END RESULT
+  5* FROM EMP
+SQL> /
+WHEN SAL!=0 THEN ('AVAILABLE',SAL)
+                             *
+ERROR at line 2:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE IN '01-JAN-YYYY';
+WHERE HIREDATE IN '01-JAN-YYYY'
+                  *
+ERROR at line 3:
+ORA-01841: (full) year must be between -4713 and +9999, and not be 0 
+
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE TO_CHAR(HIREDATE, 'MM') = '01';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+SQL> SELECT EMP.*,NVL(COMM,500)
+  2  FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO NVL(COMM,500)                                                                                                     
+---------- ---------- --------- ---------- --------- ---------- ---------- ---------- -------------                                                                                                     
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20           500                                                                                                     
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30           300                                                                                                     
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30           500                                                                                                     
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20           500                                                                                                     
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30          1400                                                                                                     
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30           500                                                                                                     
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10           500                                                                                                     
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20           500                                                                                                     
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10           500                                                                                                     
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30             0                                                                                                     
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20           500                                                                                                     
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30           500                                                                                                     
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20           500                                                                                                     
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10           500                                                                                                     
+
+14 rows selected.
+
+SQL> SELECT ENAME,HIREDATE,MONTHS_BETWEEN(SYSDATE,HIREDATE)
+  2  FROM EMP;
+
+ENAME      HIREDATE  MONTHS_BETWEEN(SYSDATE,HIREDATE)                                                                                                                                                   
+---------- --------- --------------------------------                                                                                                                                                   
+SMITH      17-DEC-80                       546.573736                                                                                                                                                   
+ALLEN      20-FEB-81                       544.476962                                                                                                                                                   
+WARD       22-FEB-81                       544.412445                                                                                                                                                   
+JONES      02-APR-81                       543.057607                                                                                                                                                   
+MARTIN     28-SEP-81                       537.218897                                                                                                                                                   
+BLAKE      01-MAY-81                       542.089865                                                                                                                                                   
+CLARK      09-JUN-81                         540.8318                                                                                                                                                   
+SCOTT      19-APR-87                        470.50922                                                                                                                                                   
+KING       17-NOV-81                       535.573736                                                                                                                                                   
+TURNER     08-SEP-81                       537.864058                                                                                                                                                   
+ADAMS      23-MAY-87                       469.380187                                                                                                                                                   
+JAMES      03-DEC-81                              535                                                                                                                                                   
+FORD       03-DEC-81                              535                                                                                                                                                   
+MILLER     23-JAN-82                       533.380187                                                                                                                                                   
+
+14 rows selected.
+
+SQL> SELECT ENAME,HIREDATE,TO_CHAR(HIREDATE,'MONTH')
+  2  FROM EMP;
+
+ENAME      HIREDATE  TO_CHAR(H                                                                                                                                                                          
+---------- --------- ---------                                                                                                                                                                          
+SMITH      17-DEC-80 DECEMBER                                                                                                                                                                           
+ALLEN      20-FEB-81 FEBRUARY                                                                                                                                                                           
+WARD       22-FEB-81 FEBRUARY                                                                                                                                                                           
+JONES      02-APR-81 APRIL                                                                                                                                                                              
+MARTIN     28-SEP-81 SEPTEMBER                                                                                                                                                                          
+BLAKE      01-MAY-81 MAY                                                                                                                                                                                
+CLARK      09-JUN-81 JUNE                                                                                                                                                                               
+SCOTT      19-APR-87 APRIL                                                                                                                                                                              
+KING       17-NOV-81 NOVEMBER                                                                                                                                                                           
+TURNER     08-SEP-81 SEPTEMBER                                                                                                                                                                          
+ADAMS      23-MAY-87 MAY                                                                                                                                                                                
+JAMES      03-DEC-81 DECEMBER                                                                                                                                                                           
+FORD       03-DEC-81 DECEMBER                                                                                                                                                                           
+MILLER     23-JAN-82 JANUARY                                                                                                                                                                            
+
+14 rows selected.
+
+SQL> SELECT ENAME,LOWER(ENAME)=3
+  2  FROM EMP;
+SELECT ENAME,LOWER(ENAME)=3
+                         *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,LOWER(ENAME,3)
+  2* FROM EMP
+SQL> /
+SELECT ENAME,LOWER(ENAME,3)
+             *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> SELECT LOWER(SUBSTR(ENAME, 3, 1)) AS THIRD_CHARACTER
+  2  FROM EMP;
+
+T                                                                                                                                                                                                       
+-                                                                                                                                                                                                       
+i                                                                                                                                                                                                       
+l                                                                                                                                                                                                       
+r                                                                                                                                                                                                       
+n                                                                                                                                                                                                       
+r                                                                                                                                                                                                       
+a                                                                                                                                                                                                       
+a                                                                                                                                                                                                       
+o                                                                                                                                                                                                       
+n                                                                                                                                                                                                       
+r                                                                                                                                                                                                       
+a                                                                                                                                                                                                       
+m                                                                                                                                                                                                       
+r                                                                                                                                                                                                       
+l                                                                                                                                                                                                       
+
+14 rows selected.
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE MOD(SAL,2)=0 AND MOD(HIREDATE,2)!=0;
+WHERE MOD(SAL,2)=0 AND MOD(HIREDATE,2)!=0
+                           *
+ERROR at line 3:
+ORA-00932: inconsistent datatypes: expected NUMBER got DATE 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE MOD(SAL,2)=0 AND MOD(HIREDATE,2)=1/
+SQL> /
+WHERE MOD(SAL,2)=0 AND MOD(HIREDATE,2)=1/
+                                        *
+ERROR at line 3:
+ORA-00936: missing expression 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE MOD(SAL,2)=0 AND MOD(HIREDATE,2)=1;
+SQL> /
+WHERE MOD(SAL,2)=0 AND MOD(HIREDATE,2)=1;
+                                        *
+ERROR at line 3:
+ORA-00911: invalid character 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE MOD(SAL,2)=0 AND MOD(HIREDATE,2)=1;
+SQL> LL
+SP2-0042: unknown command "LL" - rest of line ignored.
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE MOD(SAL,2)=0 AND MOD(HIREDATE,2)=1;
+WHERE MOD(SAL,2)=0 AND MOD(HIREDATE,2)=1
+                           *
+ERROR at line 3:
+ORA-00932: inconsistent datatypes: expected NUMBER got DATE 
+
+
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE LENGTH(ENAME)>4;
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+SMITH                                                                                                                                                                                                   
+ALLEN                                                                                                                                                                                                   
+JONES                                                                                                                                                                                                   
+MARTIN                                                                                                                                                                                                  
+BLAKE                                                                                                                                                                                                   
+CLARK                                                                                                                                                                                                   
+SCOTT                                                                                                                                                                                                   
+TURNER                                                                                                                                                                                                  
+ADAMS                                                                                                                                                                                                   
+JAMES                                                                                                                                                                                                   
+MILLER                                                                                                                                                                                                  
+
+11 rows selected.
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE LENGTH(SAL)>3 AND LENGTH(SAL)<5;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+12 rows selected.
+
+SQL> SELECT CONCAT(ENAME,'HI')
+  2  FROM EMP;
+
+CONCAT(ENAME                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+SMITHHI                                                                                                                                                                                                 
+ALLENHI                                                                                                                                                                                                 
+WARDHI                                                                                                                                                                                                  
+JONESHI                                                                                                                                                                                                 
+MARTINHI                                                                                                                                                                                                
+BLAKEHI                                                                                                                                                                                                 
+CLARKHI                                                                                                                                                                                                 
+SCOTTHI                                                                                                                                                                                                 
+KINGHI                                                                                                                                                                                                  
+TURNERHI                                                                                                                                                                                                
+ADAMSHI                                                                                                                                                                                                 
+JAMESHI                                                                                                                                                                                                 
+FORDHI                                                                                                                                                                                                  
+MILLERHI                                                                                                                                                                                                
+
+14 rows selected.
+
+SQL> SELECT CONCAT('HI','',ENAME)
+  2  FROM EMP;
+SELECT CONCAT('HI','',ENAME)
+       *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> SELECT CONCAT('HI ',ENAME)
+  2  FROM EMP;
+
+CONCAT('HI',E                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+HI SMITH                                                                                                                                                                                                
+HI ALLEN                                                                                                                                                                                                
+HI WARD                                                                                                                                                                                                 
+HI JONES                                                                                                                                                                                                
+HI MARTIN                                                                                                                                                                                               
+HI BLAKE                                                                                                                                                                                                
+HI CLARK                                                                                                                                                                                                
+HI SCOTT                                                                                                                                                                                                
+HI KING                                                                                                                                                                                                 
+HI TURNER                                                                                                                                                                                               
+HI ADAMS                                                                                                                                                                                                
+HI JAMES                                                                                                                                                                                                
+HI FORD                                                                                                                                                                                                 
+HI MILLER                                                                                                                                                                                               
+
+14 rows selected.
+
+SQL> SELECT*
+  2  FROM CUSTOMER;
+FROM CUSTOMER
+     *
+ERROR at line 2:
+ORA-00942: table or view does not exist 
+
+
+SQL> SELECT *
+  2  FROM CUST;
+FROM CUST
+     *
+ERROR at line 2:
+ORA-00942: table or view does not exist 
+
+
+SQL> SELECT ENAME,SAL,CASE
+  2  FROM EMP
+  3  WHERE MOD(SAL,2)=1 AND MOD(EMPNO,2)=0;
+SELECT ENAME,SAL,CASE
+                 *
+ERROR at line 1:
+ORA-00904: "CASE": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,SAL
+  2  FROM EMP
+  3* WHERE MOD(SAL,2)=1 AND MOD(EMPNO,2)=0
+SQL> /
+
+ENAME             SAL                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+JONES            2975                                                                                                                                                                                   
+
+SQL> SELECT UPPER(ENAME,JOB)
+  2  FROM EMP;
+SELECT UPPER(ENAME,JOB)
+       *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT UPPER(ENAME),UPPER(JOB)
+  2* FROM EMP
+SQL> /
+
+UPPER(ENAM UPPER(JOB                                                                                                                                                                                    
+---------- ---------                                                                                                                                                                                    
+SMITH      CLERK                                                                                                                                                                                        
+ALLEN      SALESMAN                                                                                                                                                                                     
+WARD       SALESMAN                                                                                                                                                                                     
+JONES      MANAGER                                                                                                                                                                                      
+MARTIN     SALESMAN                                                                                                                                                                                     
+BLAKE      MANAGER                                                                                                                                                                                      
+CLARK      MANAGER                                                                                                                                                                                      
+SCOTT      ANALYST                                                                                                                                                                                      
+KING       PRESIDENT                                                                                                                                                                                    
+TURNER     SALESMAN                                                                                                                                                                                     
+ADAMS      CLERK                                                                                                                                                                                        
+JAMES      CLERK                                                                                                                                                                                        
+FORD       ANALYST                                                                                                                                                                                      
+MILLER     CLERK                                                                                                                                                                                        
+
+14 rows selected.
+
+SQL> SELECT LOWER(DNAME), LOWER(LOC)
+  2  FROM DEPT;
+
+LOWER(DNAME)   LOWER(LOC)                                                                                                                                                                               
+-------------- -------------                                                                                                                                                                            
+accounting     new york                                                                                                                                                                                 
+research       dallas                                                                                                                                                                                   
+sales          chicago                                                                                                                                                                                  
+operations     boston                                                                                                                                                                                   
+
+SQL> SL
+SP2-0042: unknown command "SL" - rest of line ignored.
+SQL> SELECT LOWER(ENAME),INITCAP(JOB)
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL;
+
+LOWER(ENAM INITCAP(J                                                                                                                                                                                    
+---------- ---------                                                                                                                                                                                    
+allen      Salesman                                                                                                                                                                                     
+ward       Salesman                                                                                                                                                                                     
+martin     Salesman                                                                                                                                                                                     
+turner     Salesman                                                                                                                                                                                     
+
+SQL> SELECT ENAME, SAL, ROUND(SAL, -1) AS LOWEST_SAL
+  2  FROM EMP;
+
+ENAME             SAL LOWEST_SAL                                                                                                                                                                        
+---------- ---------- ----------                                                                                                                                                                        
+SMITH             800        800                                                                                                                                                                        
+ALLEN            1600       1600                                                                                                                                                                        
+WARD             1250       1250                                                                                                                                                                        
+JONES            2975       2980                                                                                                                                                                        
+MARTIN           1250       1250                                                                                                                                                                        
+BLAKE            2850       2850                                                                                                                                                                        
+CLARK            2450       2450                                                                                                                                                                        
+SCOTT            3000       3000                                                                                                                                                                        
+KING             5000       5000                                                                                                                                                                        
+TURNER           1500       1500                                                                                                                                                                        
+ADAMS            1100       1100                                                                                                                                                                        
+JAMES             950        950                                                                                                                                                                        
+FORD             3000       3000                                                                                                                                                                        
+MILLER           1300       1300                                                                                                                                                                        
+
+14 rows selected.
+
+SQL> SELECT *
+  2  FROM DEPT
+  3  WHERE LENGTH(LOC)>7;
+
+    DEPTNO DNAME          LOC                                                                                                                                                                           
+---------- -------------- -------------                                                                                                                                                                 
+        10 ACCOUNTING     NEW YORK                                                                                                                                                                      
+
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE SUBSTR(ENAME,-1,1)='H';
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+SMITH                                                                                                                                                                                                   
+
+SQL> SELECT ENAME,SAL
+  2  FROM EMP
+  3  WHERE SUBSTR(ENAME,1,1)='J';
+
+ENAME             SAL                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+JONES            2975                                                                                                                                                                                   
+JAMES             950                                                                                                                                                                                   
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SUBSTR(DNAME,2,2)='A';
+WHERE SUBSTR(DNAME,2,2)='A'
+             *
+ERROR at line 3:
+ORA-00904: "DNAME": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM DEPT
+  3* WHERE SUBSTR(DNAME,2,2)='A'
+SQL> /
+
+no rows selected
+
+SQL> SELECT *
+  2  FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+14 rows selected.
+
+SQL> SELECT *
+  2  FROM DEPT;
+
+    DEPTNO DNAME          LOC                                                                                                                                                                           
+---------- -------------- -------------                                                                                                                                                                 
+        10 ACCOUNTING     NEW YORK                                                                                                                                                                      
+        20 RESEARCH       DALLAS                                                                                                                                                                        
+        30 SALES          CHICAGO                                                                                                                                                                       
+        40 OPERATIONS     BOSTON                                                                                                                                                                        
+
+SQL> SELECT *
+  2  FROM DEPT
+  3  WHERE SUBSTR(DNAME,2,1)='A';
+
+    DEPTNO DNAME          LOC                                                                                                                                                                           
+---------- -------------- -------------                                                                                                                                                                 
+        30 SALES          CHICAGO                                                                                                                                                                       
+
+SQL> SELECT DNAME
+  2  FROM DEPT
+  3  WHERE SUBSTR(DNAME,1,LENGTH(DNAME)/2);
+WHERE SUBSTR(DNAME,1,LENGTH(DNAME)/2)
+                                    *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM DEPT
+  3* WHERE SUBSTR(DNAME,1,(LENGTH(DNAME)/2))
+SQL> /
+WHERE SUBSTR(DNAME,1,(LENGTH(DNAME)/2))
+                                      *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> SELECT DNAME,SUBSTR(DNAME,1,LENGTH(DNAME)/2)
+  2  FROM DEPT;
+
+DNAME          SUBSTR(DNAME,1                                                                                                                                                                           
+-------------- --------------                                                                                                                                                                           
+ACCOUNTING     ACCOU                                                                                                                                                                                    
+RESEARCH       RESE                                                                                                                                                                                     
+SALES          SA                                                                                                                                                                                       
+OPERATIONS     OPERA                                                                                                                                                                                    
+
+SQL> SELECT LOC,SUBSTR(DNAME,LENGTH(DNAME)/2+1)
+  2  FROM DEPT;
+
+LOC           SUBSTR(DNAME,L                                                                                                                                                                            
+------------- --------------                                                                                                                                                                            
+NEW YORK      NTING                                                                                                                                                                                     
+DALLAS        ARCH                                                                                                                                                                                      
+CHICAGO       LES                                                                                                                                                                                       
+BOSTON        TIONS                                                                                                                                                                                     
+
+SQL> SELECT NAME,COMM
+  2  FROM EMP
+  3  WHERE INSTR(ENAME,'I',1,1);
+WHERE INSTR(ENAME,'I',1,1)
+                         *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> SELECT ENAME, COMM
+  2  FROM EMP
+  3  WHERE INSTR(UPPER(ENAME), 'I') > 0;
+
+ENAME            COMM                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+SMITH                                                                                                                                                                                                   
+MARTIN           1400                                                                                                                                                                                   
+KING                                                                                                                                                                                                    
+MILLER                                                                                                                                                                                                  
+
+SQL> SELECT ENAME,JOB
+  2  FROM EMP
+  3  WHERE INSTR(ENAME,'A')>=2;
+
+ENAME      JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+WARD       SALESMAN                                                                                                                                                                                     
+MARTIN     SALESMAN                                                                                                                                                                                     
+BLAKE      MANAGER                                                                                                                                                                                      
+CLARK      MANAGER                                                                                                                                                                                      
+JAMES      CLERK                                                                                                                                                                                        
+
+SQL> SELECT ENAME, JOB
+  2  FROM EMP
+  3  WHERE INSTR(UPPER(ENAME), 'A', 1, 2) > 0;
+
+ENAME      JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+ADAMS      CLERK                                                                                                                                                                                        
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME, JOB
+  2  FROM EMP
+  3* WHERE INSTR(ENAME,'A', 1, 2) > 0
+SQL> /
+
+ENAME      JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+ADAMS      CLERK                                                                                                                                                                                        
+
+SQL> SELECT LOC
+  2  FROM DEPT
+  3  WHERE INSTR(DNAME,'RES',1,1);
+WHERE INSTR(DNAME,'RES',1,1)
+                           *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> SELECT LOC
+  2  FROM DEPT
+  3  WHERE SUBSTR(UPPER(DNAME), 1, 3) = 'RES';
+
+LOC                                                                                                                                                                                                     
+-------------                                                                                                                                                                                           
+DALLAS                                                                                                                                                                                                  
+
+SQL> 35. WAQTD DNAME OF THE EMPLOYEES BY REPLACING CHAR 'A' BY 'P' IN THEIR NAME.
+SP2-0734: unknown command beginning "35. WAQTD ..." - rest of line ignored.
+SQL> 36. WAQTD DETAILS OF THE EMPLOYEES, IF THEY HAVE CHAR 'A' EXACTLY TWICE IN THEIR JOB.
+SP2-0734: unknown command beginning "36. WAQTD ..." - rest of line ignored.
+SQL> 37. WAQTD NAMES, JOB OF THE EMPLOYEE WHOSE NAME STARTS WITH VOWELS. (ALL NAMES ARE IN UPPER CASE)
+SP2-0734: unknown command beginning "37. WAQTD ..." - rest of line ignored.
+SQL> 38. WAQTD DETAILS OF THE EMPLOYEES WHOSE JOB ENDS WITH CONSONANTS. (ALL JOB ARE IN UPPER CASE)
+SP2-0734: unknown command beginning "38. WAQTD ..." - rest of line ignored.
+SP2-0044: For a list of known commands enter HELP
+and to leave enter EXIT.
+SQL> 
+SQL> 39. WAQTD FIRST 3 CHARACTERS OF NAME IN LOWER CASE AND REMAINING IN UPPER CASE IN EMPLOYEE TABLE.
+SP2-0734: unknown command beginning "39. WAQTD ..." - rest of line ignored.
+SQL> 40. WAQTD TO JOIN A STRING 'HAPPY BIRTHDAY' TO EMP NAME, WHO ARE HIRED AFTER '01-JAN-1981'.
+SP2-0734: unknown command beginning "40. WAQTD ..." - rest of line ignored.
+SQL> 41. WAQTD DETAILS OF EMPLOYEES WHO HIRED IN MONTH OF JULY.
+SP2-0734: unknown command beginning "41. WAQTD ..." - rest of line ignored.
+SQL> 42. WAQTD NAME AND SALARY ALONG WITH HIREDATE OF THE EMPLOYEES WHO HIRED ON MONDAY.
+SP2-0734: unknown command beginning "42. WAQTD ..." - rest of line ignored.
+SP2-0044: For a list of known commands enter HELP
+and to leave enter EXIT.
+SQL> 43. WAQTD DETAILS OF EMPLOYEES WHO HIRED IN THE MONTH OF JANUARY ON WEDNESDAY AT 11AM.
+SP2-0734: unknown command beginning "43. WAQTD ..." - rest of line ignored.
+SQL> 44. WAQTD TOTAL EARNING OF ALL THE EMPLOYEES ALONG WITH NAME AND HIREDATE.(TOTAL EARNING MEANS(SAL+COMM)
+SP2-0734: unknown command beginning "44. WAQTD ..." - rest of line ignored.
+SQL> 45. WAQTD DETAILS OF THE EMPLOYEES, IF THEY HAVE EVEN MANAGER'S ID.
+SP2-0734: unknown command beginning "45. WAQTD ..." - rest of line ignored.
+SQL> ?
+
+ HELP
+ ----
+
+ Accesses this command line help system. Enter HELP INDEX or ? INDEX
+ for a list of topics. In iSQL*Plus, click the Help button to display
+ iSQL*Plus online help.
+ You can view SQL*Plus resources at http://otn.oracle.com/tech/sql_plus/
+ and the Oracle Database Library at http://otn.oracle.com/documentation/
+
+ HELP|? [topic]
+
+
+SQL> 46. WAQT ASSIGN A DEFULT MANAGER ID AS 4567 FOR THOSE EMPLOYEES WHO DOESN'T HAVE A REPORTING MANAGER ID.
+SP2-0734: unknown command beginning "46. WAQT A..." - rest of line ignored.
+SQL> 47. WAQTD DETAILS EMPLOYEES WHO ALL ARE HIRED IN THE LAST HALF MONTHS OF THE YAER.
+SP2-0734: unknown command beginning "47. WAQTD ..." - rest of line ignored.
+SQL> 48. WAQT MARK  AS 'HR' FOR THOSE EMPLOYEES WHO HIRED AFTER 1982 AND REST ALL MUST BE MARKED AS 'EMPLOYEES'.
+SP2-0734: unknown command beginning "48. WAQT M..." - rest of line ignored.
+SQL> 49. WAQTD DETAILS OF THE EMPLOYEES WHOSE NAMES ENDS WITH THE STRING 'ES' AND THEY MUST IN HIRED IN A LEAP YEAR.
+SP2-0734: unknown command beginning "49. WAQTD ..." - rest of line ignored.
+SP2-0044: For a list of known commands enter HELP
+and to leave enter EXIT.
+SQL> 50. WAQT CONVERT THE FIRST & LAST CHARACTER OF EACH NAME WITH AN ASTERISK (*).
+SP2-0734: unknown command beginning "50. WAQT C..." - rest of line ignored.
+SQL> 
+SQL> 
+SQL> 
+SQL> SELECT REPLACE(DNAME, 'A', 'P') AS DNAME
+  2  FROM DEPT;
+
+DNAME                                                                                                                                                                                                   
+--------------                                                                                                                                                                                          
+PCCOUNTING                                                                                                                                                                                              
+RESEPRCH                                                                                                                                                                                                
+SPLES                                                                                                                                                                                                   
+OPERPTIONS                                                                                                                                                                                              
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE LENGTH(JOB) - LENGTH(REPLACE(JOB, 'A', '')) = 2;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+9 rows selected.
+
+SQL> SELECT ENAME, JOB
+  2  FROM EMP
+  3  WHERE SUBSTR(ENAME,1,1) IN ('A','E','I','O','U');
+
+ENAME      JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+ALLEN      SALESMAN                                                                                                                                                                                     
+ADAMS      CLERK                                                                                                                                                                                        
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SUBSTR(JOB,-1,1) NOT IN ('A','E','I','O','U');
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+14 rows selected.
+
+SQL> SELECT LOWER(SUBSTR(ENAME,1,3)) ||
+  2         UPPER(SUBSTR(ENAME,4)) AS NAME
+  3  FROM EMP;
+
+NAME                                                                                                                                                                                                    
+----------                                                                                                                                                                                              
+smiTH                                                                                                                                                                                                   
+allEN                                                                                                                                                                                                   
+warD                                                                                                                                                                                                    
+jonES                                                                                                                                                                                                   
+marTIN                                                                                                                                                                                                  
+blaKE                                                                                                                                                                                                   
+claRK                                                                                                                                                                                                   
+scoTT                                                                                                                                                                                                   
+kinG                                                                                                                                                                                                    
+turNER                                                                                                                                                                                                  
+adaMS                                                                                                                                                                                                   
+jamES                                                                                                                                                                                                   
+forD                                                                                                                                                                                                    
+milLER                                                                                                                                                                                                  
+
+14 rows selected.
+
+SQL> SELECT ENAME || ' HAPPY BIRTHDAY' AS MESSAGE
+  2  FROM EMP
+  3  WHERE HIREDATE > TO_DATE('01-JAN-1981','DD-MON-YYYY');
+
+MESSAGE                                                                                                                                                                                                 
+-------------------------                                                                                                                                                                               
+ALLEN HAPPY BIRTHDAY                                                                                                                                                                                    
+WARD HAPPY BIRTHDAY                                                                                                                                                                                     
+JONES HAPPY BIRTHDAY                                                                                                                                                                                    
+MARTIN HAPPY BIRTHDAY                                                                                                                                                                                   
+BLAKE HAPPY BIRTHDAY                                                                                                                                                                                    
+CLARK HAPPY BIRTHDAY                                                                                                                                                                                    
+SCOTT HAPPY BIRTHDAY                                                                                                                                                                                    
+KING HAPPY BIRTHDAY                                                                                                                                                                                     
+TURNER HAPPY BIRTHDAY                                                                                                                                                                                   
+ADAMS HAPPY BIRTHDAY                                                                                                                                                                                    
+JAMES HAPPY BIRTHDAY                                                                                                                                                                                    
+FORD HAPPY BIRTHDAY                                                                                                                                                                                     
+MILLER HAPPY BIRTHDAY                                                                                                                                                                                   
+
+13 rows selected.
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE TO_CHAR(HIREDATE,'MM')='07';
+
+no rows selected
+
+SQL> SELECT ENAME, SAL, HIREDATE
+  2  FROM EMP
+  3  WHERE TO_CHAR(HIREDATE,'DAY')='MONDAY   ';
+
+ENAME             SAL HIREDATE                                                                                                                                                                          
+---------- ---------- ---------                                                                                                                                                                         
+MARTIN           1250 28-SEP-81                                                                                                                                                                         
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE TO_CHAR(HIREDATE,'MONTH')='JANUARY  '
+  4  AND TO_CHAR(HIREDATE,'DAY')='WEDNESDAY'
+  5  AND TO_CHAR(HIREDATE,'HH24')='11';
+
+no rows selected
+
+SQL> SELECT ENAME,
+  2         HIREDATE,
+  3         SAL + NVL(COMM,0) AS TOTAL_EARNING
+  4  FROM EMP;
+
+ENAME      HIREDATE  TOTAL_EARNING                                                                                                                                                                      
+---------- --------- -------------                                                                                                                                                                      
+SMITH      17-DEC-80           800                                                                                                                                                                      
+ALLEN      20-FEB-81          1900                                                                                                                                                                      
+WARD       22-FEB-81          1750                                                                                                                                                                      
+JONES      02-APR-81          2975                                                                                                                                                                      
+MARTIN     28-SEP-81          2650                                                                                                                                                                      
+BLAKE      01-MAY-81          2850                                                                                                                                                                      
+CLARK      09-JUN-81          2450                                                                                                                                                                      
+SCOTT      19-APR-87          3000                                                                                                                                                                      
+KING       17-NOV-81          5000                                                                                                                                                                      
+TURNER     08-SEP-81          1500                                                                                                                                                                      
+ADAMS      23-MAY-87          1100                                                                                                                                                                      
+JAMES      03-DEC-81           950                                                                                                                                                                      
+FORD       03-DEC-81          3000                                                                                                                                                                      
+MILLER     23-JAN-82          1300                                                                                                                                                                      
+
+14 rows selected.
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE MOD(MGR,2)=0;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+10 rows selected.
+
+SQL> SELECT ENAME,
+  2         NVL(MGR,4567) AS MANAGER_ID
+  3  FROM EMP;
+
+ENAME      MANAGER_ID                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+SMITH            7902                                                                                                                                                                                   
+ALLEN            7698                                                                                                                                                                                   
+WARD             7698                                                                                                                                                                                   
+JONES            7839                                                                                                                                                                                   
+MARTIN           7698                                                                                                                                                                                   
+BLAKE            7839                                                                                                                                                                                   
+CLARK            7839                                                                                                                                                                                   
+SCOTT            7566                                                                                                                                                                                   
+KING             4567                                                                                                                                                                                   
+TURNER           7698                                                                                                                                                                                   
+ADAMS            7788                                                                                                                                                                                   
+JAMES            7698                                                                                                                                                                                   
+FORD             7566                                                                                                                                                                                   
+MILLER           7782                                                                                                                                                                                   
+
+14 rows selected.
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE TO_CHAR(HIREDATE,'MM') BETWEEN '07' AND '12';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+6 rows selected.
+
+SQL> SELECT ENAME,
+  2  
+SQL>        CASE
+SP2-0042: unknown command "CASE" - rest of line ignored.
+SQL>            WHEN EXTRACT(YEAR FROM HIREDATE)>1982
+SP2-0734: unknown command beginning "WHEN EXTRA..." - rest of line ignored.
+SQL>            THEN 'HR'
+SP2-0042: unknown command "THEN 'HR'" - rest of line ignored.
+SQL>            ELSE 'EMPLOYEES'
+SP2-0734: unknown command beginning "ELSE 'EMPL..." - rest of line ignored.
+SP2-0044: For a list of known commands enter HELP
+and to leave enter EXIT.
+SQL>        END AS STATUS
+SP2-0734: unknown command beginning "END AS STA..." - rest of line ignored.
+SQL> FROM EMP;SELECT ENAME,
+SP2-0734: unknown command beginning "FROM EMP;S..." - rest of line ignored.
+SQL>        CASE
+SP2-0042: unknown command "CASE" - rest of line ignored.
+SQL>            WHEN EXTRACT(YEAR FROM HIREDATE)>1982
+SP2-0734: unknown command beginning "WHEN EXTRA..." - rest of line ignored.
+SP2-0044: For a list of known commands enter HELP
+and to leave enter EXIT.
+SQL>            THEN 'HR'
+SP2-0042: unknown command "THEN 'HR'" - rest of line ignored.
+SQL>            ELSE 'EMPLOYEES'
+SP2-0734: unknown command beginning "ELSE 'EMPL..." - rest of line ignored.
+SQL>        END AS STATUS
+SP2-0734: unknown command beginning "END AS STA..." - rest of line ignored.
+SQL> FROM EMP;
+SP2-0042: unknown command "FROM EMP" - rest of line ignored.
+SP2-0044: For a list of known commands enter HELP
+and to leave enter EXIT.
+SQL> SELECT ENAME,
+  2         HIREDATE,
+  3         CASE
+  4             WHEN TO_NUMBER(TO_CHAR(HIREDATE, 'YYYY')) > 1982 THEN 'HR'
+  5             ELSE 'EMPLOYEES'
+  6         END AS STATUS
+  7  FROM EMP;
+
+ENAME      HIREDATE  STATUS                                                                                                                                                                             
+---------- --------- ---------                                                                                                                                                                          
+SMITH      17-DEC-80 EMPLOYEES                                                                                                                                                                          
+ALLEN      20-FEB-81 EMPLOYEES                                                                                                                                                                          
+WARD       22-FEB-81 EMPLOYEES                                                                                                                                                                          
+JONES      02-APR-81 EMPLOYEES                                                                                                                                                                          
+MARTIN     28-SEP-81 EMPLOYEES                                                                                                                                                                          
+BLAKE      01-MAY-81 EMPLOYEES                                                                                                                                                                          
+CLARK      09-JUN-81 EMPLOYEES                                                                                                                                                                          
+SCOTT      19-APR-87 HR                                                                                                                                                                                 
+KING       17-NOV-81 EMPLOYEES                                                                                                                                                                          
+TURNER     08-SEP-81 EMPLOYEES                                                                                                                                                                          
+ADAMS      23-MAY-87 HR                                                                                                                                                                                 
+JAMES      03-DEC-81 EMPLOYEES                                                                                                                                                                          
+FORD       03-DEC-81 EMPLOYEES                                                                                                                                                                          
+MILLER     23-JAN-82 EMPLOYEES                                                                                                                                                                          
+
+14 rows selected.
+
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%ES'
+  4  AND MOD(EXTRACT(YEAR FROM HIREDATE),4)=0;
+
+no rows selected
+
+SQL> SELECT '*' ||
+  2         SUBSTR(ENAME,2,LENGTH(ENAME)-2) ||
+  3         '*' AS NAME
+  4  FROM EMP;
+
+NAME                                                                                                                                                                                                    
+-----------                                                                                                                                                                                             
+*MIT*                                                                                                                                                                                                   
+*LLE*                                                                                                                                                                                                   
+*AR*                                                                                                                                                                                                    
+*ONE*                                                                                                                                                                                                   
+*ARTI*                                                                                                                                                                                                  
+*LAK*                                                                                                                                                                                                   
+*LAR*                                                                                                                                                                                                   
+*COT*                                                                                                                                                                                                   
+*IN*                                                                                                                                                                                                    
+*URNE*                                                                                                                                                                                                  
+*DAM*                                                                                                                                                                                                   
+*AME*                                                                                                                                                                                                   
+*OR*                                                                                                                                                                                                    
+*ILLE*                                                                                                                                                                                                  
+
+14 rows selected.
+
+SQL> SPOOL OFF

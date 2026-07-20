@@ -1,0 +1,500 @@
+SQL> INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY);
+Enter value for customer_id: 11111
+Enter value for customer_name: 'MANOHITHA'
+Enter value for email: 'manohitha@gmail.com'
+Enter value for phone: 1234567890
+Enter value for gender: 'F'
+Enter value for city: 'HYD'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES(11111,'MANOHITHA','manohitha@gmail.com',1234567890,'F','HYD')
+
+1 row created.
+
+SQL> SELECT *
+  2  FROM CUSTOMER;
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+11111 MANOHITHA                                                                 
+manohitha@gmail.com                                1234567890 F                 
+HYD                                                                             
+                                                                                
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> /
+
+Commit complete.
+
+SQL> INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY);
+Enter value for customer_id: '11112'
+Enter value for customer_name: 'AKSHITH'
+Enter value for email: 'Akshitha@gmail.com'
+Enter value for phone: 9080706061
+Enter value for gender: 'M'
+Enter value for city: 'HYD'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11112','AKSHITH','Akshitha@gmail.com',9080706061,'M','HYD')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11113'
+Enter value for customer_name: 'VANI'
+Enter value for email: 'Vani@gmail.com'
+Enter value for phone: 8989076543
+Enter value for gender: 'F'
+Enter value for city: 'WRNGL'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11113','VANI','Vani@gmail.com',8989076543,'F','WRNGL')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11114'
+Enter value for customer_name: 'JITHENDER'
+Enter value for email: 'Jithender@gmail.com'
+Enter value for phone: 7090865432
+Enter value for gender: 'M'
+Enter value for city: 'WRNGL'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11114','JITHENDER','Jithender@gmail.com',7090865432,'M','WRNGL')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11115'
+Enter value for customer_name: 'SHIVA'
+Enter value for email: 'shiva@gmail.com'
+Enter value for phone: 9949888438
+Enter value for gender: 'm'
+Enter value for city: 'HYD'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11115','SHIVA','shiva@gmail.com',9949888438,'m','HYD')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11116'
+Enter value for customer_name: 'ANITHA'
+Enter value for email: 'Anitha@gmail.com'
+Enter value for phone: 6032445571
+Enter value for gender: 'F'
+Enter value for city: 'MUM'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11116','ANITHA','Anitha@gmail.com',6032445571,'F','MUM')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11117'
+Enter value for customer_name: 'NISHANTH'
+Enter value for email: 'Nishanth@gmail.com'
+Enter value for phone: 9989765210
+Enter value for gender: 'M'
+Enter value for city: 'BNGL'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11117','NISHANTH','Nishanth@gmail.com',9989765210,'M','BNGL')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11118'
+Enter value for customer_name: MAHANTH'
+Enter value for email: 'Mahanth@gamil.com'
+Enter value for phone: 9087654321
+Enter value for gender: 'M'
+Enter value for city: 'MUM'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11118',MAHANTH','Mahanth@gamil.com',9087654321,'M','MUM')
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1* INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+SQL> /
+Enter value for customer_id: '11118'
+Enter value for customer_name: 'MAHANTH'
+Enter value for email: 'Manhanth@gmail.com'
+Enter value for phone: 9087654321
+Enter value for gender: ''
+Enter value for city: 'MUM'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11118','MAHANTH','Manhanth@gmail.com',9087654321,'','MUM')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11119'
+Enter value for customer_name: 'ASHOK'
+Enter value for email: 'Ashok@gmail.com'
+Enter value for phone: 9989765432
+Enter value for gender: 'M'
+Enter value for city: 'BNGL'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11119','ASHOK','Ashok@gmail.com',9989765432,'M','BNGL')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11110'
+Enter value for customer_name: 'AKHILA'
+Enter value for email: 'Akhila@gmail.com'
+Enter value for phone: 7898654761
+Enter value for gender: 'F'
+Enter value for city: 'WRNGL'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11110','AKHILA','Akhila@gmail.com',7898654761,'F','WRNGL')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11101'
+Enter value for customer_name: 'SRUTHI'
+Enter value for email: 'Sruthi@gmail.com'
+Enter value for phone: 8789023451
+Enter value for gender: 'F'
+Enter value for city: 'JN'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11101','SRUTHI','Sruthi@gmail.com',8789023451,'F','JN')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11102'
+Enter value for customer_name: 'MALLIKA'
+Enter value for email: 'Mallika@gmail.com'
+Enter value for phone: 6543789110
+Enter value for gender: 'F'
+Enter value for city: 'JN'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11102','MALLIKA','Mallika@gmail.com',6543789110,'F','JN')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11103'
+Enter value for customer_name: 'MADHURI'
+Enter value for email: 'Madhuri@gmail.com'
+Enter value for phone: 9090876012
+Enter value for gender: 'F'
+Enter value for city: 'WRNGL'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11103','MADHURI','Madhuri@gmail.com',9090876012,'F','WRNGL')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11104'
+Enter value for customer_name: 'PRAKASH'
+Enter value for email: 'Prakash@gmail.Com'
+Enter value for phone: 8976501235
+Enter value for gender: 'M'
+Enter value for city: 'HYD'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11104','PRAKASH','Prakash@gmail.Com',8976501235,'M','HYD')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11105'
+Enter value for customer_name: 'SUNNY'
+Enter value for email: 'Sunny@gmail.com'
+Enter value for phone: 6547890123
+Enter value for gender: 'M'
+Enter value for city: 'MUM'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11105','SUNNY','Sunny@gmail.com',6547890123,'M','MUM')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11106'
+Enter value for customer_name: 'SAI'
+Enter value for email: 'Sai@gmail.com'
+Enter value for phone: 6721340951
+Enter value for gender: 'M'
+Enter value for city: 'BNGL'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11106','SAI','Sai@gmail.com',6721340951,'M','BNGL')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11107'
+Enter value for customer_name: 'KRUPA'
+Enter value for email: 'Krupa@gmail.com'
+Enter value for phone: 9865123411
+Enter value for gender: 'F'
+Enter value for city: 'HYD'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11107','KRUPA','Krupa@gmail.com',9865123411,'F','HYD')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11108'
+Enter value for customer_name: 'SRIHITHA'
+Enter value for email: 'Srihitha@gmail.com'
+Enter value for phone: 8090706050
+Enter value for gender: 'F'
+Enter value for city: 'MUM'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11108','SRIHITHA','Srihitha@gmail.com',8090706050,'F','MUM')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11109'
+Enter value for customer_name: 'LOKESH'
+Enter value for email: 'Lokesh@gmail.com'
+Enter value for phone: 7098651231
+Enter value for gender: 'M'
+Enter value for city: 'HYD'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11109','LOKESH','Lokesh@gmail.com',7098651231,'M','HYD')
+
+1 row created.
+
+SQL> /
+Enter value for customer_id: '11100'
+Enter value for customer_name: 'VAISHALI'
+Enter value for email: 'Vaishali@gmail.com'
+Enter value for phone: 6712450986
+Enter value for gender: 'F'
+Enter value for city: 'BNGL'
+old   1: INSERT INTO CUSTOMER VALUES(&CUSTOMER_ID,&CUSTOMER_NAME,&EMAIL,&PHONE,&GENDER,&CITY)
+new   1: INSERT INTO CUSTOMER VALUES('11100','VAISHALI','Vaishali@gmail.com',6712450986,'F','BNGL')
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT *
+  2  FROM CUSTOMER;
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+11114 JITHENDER                                                                 
+Jithender@gmail.com                                7090865432 M                 
+WRNGL                                                                           
+                                                                                
+11115 SHIVA                                                                     
+shiva@gmail.com                                    9949888438 m                 
+HYD                                                                             
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+                                                                                
+11111 MANOHITHA                                                                 
+manohitha@gmail.com                                1234567890 F                 
+HYD                                                                             
+                                                                                
+11112 AKSHITH                                                                   
+Akshitha@gmail.com                                 9080706061 M                 
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+HYD                                                                             
+                                                                                
+11113 VANI                                                                      
+Vani@gmail.com                                     8989076543 F                 
+WRNGL                                                                           
+                                                                                
+11103 MADHURI                                                                   
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+Madhuri@gmail.com                                  9090876012 F                 
+WRNGL                                                                           
+                                                                                
+11116 ANITHA                                                                    
+Anitha@gmail.com                                   6032445571 F                 
+MUM                                                                             
+                                                                                
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+11117 NISHANTH                                                                  
+Nishanth@gmail.com                                 9989765210 M                 
+BNGL                                                                            
+                                                                                
+11118 MAHANTH                                                                   
+Manhanth@gmail.com                                 9087654321                   
+MUM                                                                             
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+                                                                                
+11119 ASHOK                                                                     
+Ashok@gmail.com                                    9989765432 M                 
+BNGL                                                                            
+                                                                                
+11110 AKHILA                                                                    
+Akhila@gmail.com                                   7898654761 F                 
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+WRNGL                                                                           
+                                                                                
+11101 SRUTHI                                                                    
+Sruthi@gmail.com                                   8789023451 F                 
+JN                                                                              
+                                                                                
+11102 MALLIKA                                                                   
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+Mallika@gmail.com                                  6543789110 F                 
+JN                                                                              
+                                                                                
+11108 SRIHITHA                                                                  
+Srihitha@gmail.com                                 8090706050 F                 
+MUM                                                                             
+                                                                                
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+11109 LOKESH                                                                    
+Lokesh@gmail.com                                   7098651231 M                 
+HYD                                                                             
+                                                                                
+11100 VAISHALI                                                                  
+Vaishali@gmail.com                                 6712450986 F                 
+BNGL                                                                            
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+                                                                                
+11104 PRAKASH                                                                   
+Prakash@gmail.Com                                  8976501235 M                 
+HYD                                                                             
+                                                                                
+11105 SUNNY                                                                     
+Sunny@gmail.com                                    6547890123 M                 
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+MUM                                                                             
+                                                                                
+11106 SAI                                                                       
+Sai@gmail.com                                      6721340951 M                 
+BNGL                                                                            
+                                                                                
+11107 KRUPA                                                                     
+
+CUSTO CUSTOMER_NAME                                                             
+----- ------------------------------                                            
+EMAIL                                                   PHONE GENDER            
+-------------------------------------------------- ---------- ----------        
+CITY                                                                            
+--------------------                                                            
+Krupa@gmail.com                                    9865123411 F                 
+HYD                                                                             
+                                                                                
+
+20 rows selected.
+
+SQL> SET LINES 200 PAGES 200
+SQL> SELECT *
+  2  FROM CUSTOMER;
+
+CUSTO CUSTOMER_NAME                  EMAIL                                                   PHONE GENDER     CITY                                                                                      
+----- ------------------------------ -------------------------------------------------- ---------- ---------- --------------------                                                                      
+11114 JITHENDER                      Jithender@gmail.com                                7090865432 M          WRNGL                                                                                     
+11115 SHIVA                          shiva@gmail.com                                    9949888438 m          HYD                                                                                       
+11111 MANOHITHA                      manohitha@gmail.com                                1234567890 F          HYD                                                                                       
+11112 AKSHITH                        Akshitha@gmail.com                                 9080706061 M          HYD                                                                                       
+11113 VANI                           Vani@gmail.com                                     8989076543 F          WRNGL                                                                                     
+11103 MADHURI                        Madhuri@gmail.com                                  9090876012 F          WRNGL                                                                                     
+11116 ANITHA                         Anitha@gmail.com                                   6032445571 F          MUM                                                                                       
+11117 NISHANTH                       Nishanth@gmail.com                                 9989765210 M          BNGL                                                                                      
+11118 MAHANTH                        Manhanth@gmail.com                                 9087654321            MUM                                                                                       
+11119 ASHOK                          Ashok@gmail.com                                    9989765432 M          BNGL                                                                                      
+11110 AKHILA                         Akhila@gmail.com                                   7898654761 F          WRNGL                                                                                     
+11101 SRUTHI                         Sruthi@gmail.com                                   8789023451 F          JN                                                                                        
+11102 MALLIKA                        Mallika@gmail.com                                  6543789110 F          JN                                                                                        
+11108 SRIHITHA                       Srihitha@gmail.com                                 8090706050 F          MUM                                                                                       
+11109 LOKESH                         Lokesh@gmail.com                                   7098651231 M          HYD                                                                                       
+11100 VAISHALI                       Vaishali@gmail.com                                 6712450986 F          BNGL                                                                                      
+11104 PRAKASH                        Prakash@gmail.Com                                  8976501235 M          HYD                                                                                       
+11105 SUNNY                          Sunny@gmail.com                                    6547890123 M          MUM                                                                                       
+11106 SAI                            Sai@gmail.com                                      6721340951 M          BNGL                                                                                      
+11107 KRUPA                          Krupa@gmail.com                                    9865123411 F          HYD                                                                                       
+
+20 rows selected.
+
+SQL> SELECT CUSTOMER.*,ROWID;
+SELECT CUSTOMER.*,ROWID
+                      *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1* SELECT CUSTOMER.*,ROW_ID
+SQL> /
+SELECT CUSTOMER.*,ROW_ID
+                       *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> SPOOL OFF

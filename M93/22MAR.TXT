@@ -1,0 +1,235 @@
+SQL> SELECT ENAME
+  2  FROM EMP;
+
+ENAME                                                                                               
+----------                                                                                          
+SMITH                                                                                               
+ALLEN                                                                                               
+WARD                                                                                                
+JONES                                                                                               
+MARTIN                                                                                              
+BLAKE                                                                                               
+CLARK                                                                                               
+SCOTT                                                                                               
+KING                                                                                                
+TURNER                                                                                              
+ADAMS                                                                                               
+JAMES                                                                                               
+FORD                                                                                                
+MILLER                                                                                              
+
+14 rows selected.
+
+SQL> SELECT ENAME,SAL
+  2  FROM EMP;
+
+ENAME             SAL                                                                               
+---------- ----------                                                                               
+SMITH             800                                                                               
+ALLEN            1600                                                                               
+WARD             1250                                                                               
+JONES            2975                                                                               
+MARTIN           1250                                                                               
+BLAKE            2850                                                                               
+CLARK            2450                                                                               
+SCOTT            3000                                                                               
+KING             5000                                                                               
+TURNER           1500                                                                               
+ADAMS            1100                                                                               
+JAMES             950                                                                               
+FORD             3000                                                                               
+MILLER           1300                                                                               
+
+14 rows selected.
+
+SQL> SELECT ENAME,COMM
+  2  FROM EMP;
+
+ENAME            COMM                                                                               
+---------- ----------                                                                               
+SMITH                                                                                               
+ALLEN             300                                                                               
+WARD              500                                                                               
+JONES                                                                                               
+MARTIN           1400                                                                               
+BLAKE                                                                                               
+CLARK                                                                                               
+SCOTT                                                                                               
+KING                                                                                                
+TURNER              0                                                                               
+ADAMS                                                                                               
+JAMES                                                                                               
+FORD                                                                                                
+MILLER                                                                                              
+
+14 rows selected.
+
+SQL> SELECT EID,DEPTNO
+  2  FROM EMP;
+SELECT EID,DEPTNO
+       *
+ERROR at line 1:
+ORA-00904: "EID": invalid identifier 
+
+
+SQL> SELECT EMPNO,DEPTNO
+  2  FROM EMP;
+
+     EMPNO     DEPTNO                                                                               
+---------- ----------                                                                               
+      7369         20                                                                               
+      7499         30                                                                               
+      7521         30                                                                               
+      7566         20                                                                               
+      7654         30                                                                               
+      7698         30                                                                               
+      7782         10                                                                               
+      7788         20                                                                               
+      7839         10                                                                               
+      7844         30                                                                               
+      7876         20                                                                               
+      7900         30                                                                               
+      7902         20                                                                               
+      7934         10                                                                               
+
+14 rows selected.
+
+SQL> SELECT ENAME,HIREDATE
+  2  FROM EMP;
+
+ENAME      HIREDATE                                                                                 
+---------- ---------                                                                                
+SMITH      17-DEC-80                                                                                
+ALLEN      20-FEB-81                                                                                
+WARD       22-FEB-81                                                                                
+JONES      02-APR-81                                                                                
+MARTIN     28-SEP-81                                                                                
+BLAKE      01-MAY-81                                                                                
+CLARK      09-JUN-81                                                                                
+SCOTT      19-APR-87                                                                                
+KING       17-NOV-81                                                                                
+TURNER     08-SEP-81                                                                                
+ADAMS      23-MAY-87                                                                                
+JAMES      03-DEC-81                                                                                
+FORD       03-DEC-81                                                                                
+MILLER     23-JAN-82                                                                                
+
+14 rows selected.
+
+SQL> SELECT ENAME,JOB
+  2  FROM EMP;
+
+ENAME      JOB                                                                                      
+---------- ---------                                                                                
+SMITH      CLERK                                                                                    
+ALLEN      SALESMAN                                                                                 
+WARD       SALESMAN                                                                                 
+JONES      MANAGER                                                                                  
+MARTIN     SALESMAN                                                                                 
+BLAKE      MANAGER                                                                                  
+CLARK      MANAGER                                                                                  
+SCOTT      ANALYST                                                                                  
+KING       PRESIDENT                                                                                
+TURNER     SALESMAN                                                                                 
+ADAMS      CLERK                                                                                    
+JAMES      CLERK                                                                                    
+FORD       ANALYST                                                                                  
+MILLER     CLERK                                                                                    
+
+14 rows selected.
+
+SQL> SELECT ENAME,JOB,SAL
+  2  FROM EMP;
+
+ENAME      JOB              SAL                                                                     
+---------- --------- ----------                                                                     
+SMITH      CLERK            800                                                                     
+ALLEN      SALESMAN        1600                                                                     
+WARD       SALESMAN        1250                                                                     
+JONES      MANAGER         2975                                                                     
+MARTIN     SALESMAN        1250                                                                     
+BLAKE      MANAGER         2850                                                                     
+CLARK      MANAGER         2450                                                                     
+SCOTT      ANALYST         3000                                                                     
+KING       PRESIDENT       5000                                                                     
+TURNER     SALESMAN        1500                                                                     
+ADAMS      CLERK           1100                                                                     
+JAMES      CLERK            950                                                                     
+FORD       ANALYST         3000                                                                     
+MILLER     CLERK           1300                                                                     
+
+14 rows selected.
+
+SQL> SELECT *
+  2  FROM DEPT;
+
+    DEPTNO DNAME          LOC                                                                       
+---------- -------------- -------------                                                             
+        10 ACCOUNTING     NEW YORK                                                                  
+        20 RESEARCH       DALLAS                                                                    
+        30 SALES          CHICAGO                                                                   
+        40 OPERATIONS     BOSTON                                                                    
+
+SQL> SELECT DNAME
+  2  FROM EMP;
+SELECT DNAME
+       *
+ERROR at line 1:
+ORA-00904: "DNAME": invalid identifier 
+
+
+SQL> EDIT
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2* FROM DEPT\
+SQL> EDIT
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2* FROM DEPT
+SQL> EDIT
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2* FROM DEPT/
+SQL> /
+FROM DEPT/
+         *
+ERROR at line 2:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> EDIT
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2* FROM DEPT;
+SQL> /
+FROM DEPT;
+         *
+ERROR at line 2:
+ORA-00911: invalid character 
+
+
+SQL> SELECT DNAME
+  2  FROM DEPT;
+
+DNAME                                                                                               
+--------------                                                                                      
+ACCOUNTING                                                                                          
+RESEARCH                                                                                            
+SALES                                                                                               
+OPERATIONS                                                                                          
+
+SQL> SELECT DNAME,LOC
+  2  FROM DEPT;
+
+DNAME          LOC                                                                                  
+-------------- -------------                                                                        
+ACCOUNTING     NEW YORK                                                                             
+RESEARCH       DALLAS                                                                               
+SALES          CHICAGO                                                                              
+OPERATIONS     BOSTON                                                                               
+
+SQL> SPOOL OFF

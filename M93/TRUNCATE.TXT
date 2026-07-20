@@ -1,0 +1,242 @@
+SQL> CREATE TABLE M97
+  2  AS
+  3  SELECT *
+  4  FROM EMP;
+
+Table created.
+
+SQL> TRUNCATE TABLE M97;
+
+Table truncated.
+
+SQL> SELECT *
+  2  FROM M97;
+
+no rows selected
+
+SQL> DESC M97;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPNO                                              NUMBER(4)
+ ENAME                                              VARCHAR2(10)
+ JOB                                                VARCHAR2(9)
+ MGR                                                NUMBER(4)
+ HIREDATE                                           DATE
+ SAL                                                NUMBER(7,2)
+ COMM                                               NUMBER(7,2)
+ DEPTNO                                             NUMBER(2)
+
+SQL> DROP TABLE M97;
+
+Table dropped.
+
+SQL> SELECT *
+  2  FROM RECYCLE BIN;
+FROM RECYCLE BIN
+     *
+ERROR at line 2:
+ORA-00942: table or view does not exist 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2* FROM RECYCLEBIN
+SQL> /
+
+OBJECT_NAME                    ORIGINAL_NAME                    OPERATION       
+------------------------------ -------------------------------- ---------       
+TYPE                      TS_NAME                        CREATETIME             
+------------------------- ------------------------------ -------------------    
+DROPTIME               DROPSCN PARTITION_NAME                   CAN CAN         
+------------------- ---------- -------------------------------- --- ---         
+   RELATED BASE_OBJECT PURGE_OBJECT      SPACE                                  
+---------- ----------- ------------ ----------                                  
+BIN$IUOueRIDRP+tujYcJ3G5IQ==$0 SYS_C005410                      DROP            
+INDEX                     USERS                          2026-04-02:19:07:49    
+2026-06-16:22:09:15    1088673                                  NO  YES         
+     52646       52646        52647          8                                  
+                                                                                
+
+OBJECT_NAME                    ORIGINAL_NAME                    OPERATION       
+------------------------------ -------------------------------- ---------       
+TYPE                      TS_NAME                        CREATETIME             
+------------------------- ------------------------------ -------------------    
+DROPTIME               DROPSCN PARTITION_NAME                   CAN CAN         
+------------------- ---------- -------------------------------- --- ---         
+   RELATED BASE_OBJECT PURGE_OBJECT      SPACE                                  
+---------- ----------- ------------ ----------                                  
+BIN$C7ZXZ8n5Q6S9YiHUQDZ9XA==$0 PAYMENT                          DROP            
+TABLE                     USERS                          2026-04-02:19:07:49    
+2026-06-16:22:09:15    1088677                                  YES YES         
+     52646       52646        52646          8                                  
+                                                                                
+
+OBJECT_NAME                    ORIGINAL_NAME                    OPERATION       
+------------------------------ -------------------------------- ---------       
+TYPE                      TS_NAME                        CREATETIME             
+------------------------- ------------------------------ -------------------    
+DROPTIME               DROPSCN PARTITION_NAME                   CAN CAN         
+------------------- ---------- -------------------------------- --- ---         
+   RELATED BASE_OBJECT PURGE_OBJECT      SPACE                                  
+---------- ----------- ------------ ----------                                  
+BIN$G3CTVivlSGm3riF18az+2g==$0 M97                              DROP            
+TABLE                     USERS                          2026-07-05:11:54:35    
+2026-07-05:12:07:45    1256671                                  YES YES         
+     53399       53399        53399          8                                  
+                                                                                
+
+SQL> SET LINES 1000 PAGES 1000
+SQL> SELECT *
+  2  FROM RECYCLEBIN;
+
+OBJECT_NAME                    ORIGINAL_NAME                    OPERATION TYPE                      TS_NAME                        CREATETIME          DROPTIME               DROPSCN PARTITION_NAME                   CAN CAN    RELATED BASE_OBJECT PURGE_OBJECT      SPACE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+------------------------------ -------------------------------- --------- ------------------------- ------------------------------ ------------------- ------------------- ---------- -------------------------------- --- --- ---------- ----------- ------------ ----------                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+BIN$IUOueRIDRP+tujYcJ3G5IQ==$0 SYS_C005410                      DROP      INDEX                     USERS                          2026-04-02:19:07:49 2026-06-16:22:09:15    1088673                                  NO  YES      52646       52646        52647          8                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+BIN$C7ZXZ8n5Q6S9YiHUQDZ9XA==$0 PAYMENT                          DROP      TABLE                     USERS                          2026-04-02:19:07:49 2026-06-16:22:09:15    1088677                                  YES YES      52646       52646        52646          8                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+BIN$G3CTVivlSGm3riF18az+2g==$0 M97                              DROP      TABLE                     USERS                          2026-07-05:11:54:35 2026-07-05:12:07:45    1256671                                  YES YES      53399       53399        53399          8                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+
+SQL> FLASHBACK TABLE M97
+  2  TO BEFORE DROP;
+
+Flashback complete.
+
+SQL> DESC M97;
+ Name                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ EMPNO                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      NUMBER(4)
+ ENAME                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      VARCHAR2(10)
+ JOB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        VARCHAR2(9)
+ MGR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        NUMBER(4)
+ HIREDATE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   DATE
+ SAL                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        NUMBER(7,2)
+ COMM                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       NUMBER(7,2)
+ DEPTNO                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     NUMBER(2)
+
+SQL> SET LINES 100 PAGES 100
+SQL> DESC M97;
+ Name                                                  Null?    Type
+ ----------------------------------------------------- -------- ------------------------------------
+ EMPNO                                                          NUMBER(4)
+ ENAME                                                          VARCHAR2(10)
+ JOB                                                            VARCHAR2(9)
+ MGR                                                            NUMBER(4)
+ HIREDATE                                                       DATE
+ SAL                                                            NUMBER(7,2)
+ COMM                                                           NUMBER(7,2)
+ DEPTNO                                                         NUMBER(2)
+
+SQL> DROP TABLE M97;
+
+Table dropped.
+
+SQL> PURGE TABLE M97;
+
+Table purged.
+
+SQL>                                                                                                DESC CUSTOMER;
+ERROR:
+ORA-04043: object CUSTOMER does not exist 
+
+
+SQL> DESC CUSTOMER;
+ERROR:
+ORA-04043: object CUSTOMER does not exist 
+
+
+SQL> DESC CUSTOMERS;
+ Name                                                  Null?    Type
+ ----------------------------------------------------- -------- ------------------------------------
+ CID                                                   NOT NULL CHAR(5)
+ CNAME                                                          CHAR(20)
+ C_PHNO                                                NOT NULL NUMBER(10)
+ C_LOC                                                 NOT NULL VARCHAR2(20)
+
+SQL> INSERT INTO CUSTOMERS VALUES('CUS01','KAVERI',9980400900,'HYD');
+
+1 row created.
+
+SQL> INSERT INTO CUSTOMERS VALUES('CUS02','MANOHITHA',7032666341,'MUM');
+
+1 row created.
+
+SQL> INSERT INTO CUSTOMERS VALUES(&CID,&CNAME,&C_PHNO,&C_LOC);
+Enter value for cid: '00001'
+Enter value for cname: 'MANOHITHA'
+Enter value for c_phno: 9949884958
+Enter value for c_loc: 'HYD'
+old   1: INSERT INTO CUSTOMERS VALUES(&CID,&CNAME,&C_PHNO,&C_LOC)
+new   1: INSERT INTO CUSTOMERS VALUES('00001','MANOHITHA',9949884958,'HYD')
+
+1 row created.
+
+SQL> /
+Enter value for cid: '00002'
+Enter value for cname: 'ANITHA'
+Enter value for c_phno: 9050607121
+Enter value for c_loc: 'BLG'
+old   1: INSERT INTO CUSTOMERS VALUES(&CID,&CNAME,&C_PHNO,&C_LOC)
+new   1: INSERT INTO CUSTOMERS VALUES('00002','ANITHA',9050607121,'BLG')
+
+1 row created.
+
+SQL> SELECT *
+  2  FROM CUSTOMERS;
+
+CID   CNAME                    C_PHNO C_LOC                                                         
+----- -------------------- ---------- --------------------                                          
+CUS01 KAVERI               9980400900 HYD                                                           
+CUS02 MANOHITHA            7032666341 MUM                                                           
+00001 MANOHITHA            9949884958 HYD                                                           
+00002 ANITHA               9050607121 BLG                                                           
+
+SQL> UPDATE CUSTOMERS
+  2  SET CID='CUS03'
+  3  WHERE CID='00001';
+
+1 row updated.
+
+SQL> UPDATE CUSTOMERS
+  2  SET CID='CUS04'
+  3  WHERE CID='00002';
+
+1 row updated.
+
+SQL> SELECT *
+  2  FROM CUSTOMERS;
+
+CID   CNAME                    C_PHNO C_LOC                                                         
+----- -------------------- ---------- --------------------                                          
+CUS01 KAVERI               9980400900 HYD                                                           
+CUS02 MANOHITHA            7032666341 MUM                                                           
+CUS03 MANOHITHA            9949884958 HYD                                                           
+CUS04 ANITHA               9050607121 BLG                                                           
+
+SQL> DELETE FROM CUSTOMER
+  2  WHERE CID='CUS04';
+DELETE FROM CUSTOMER
+            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  DELETE FROM CUSTOMERS
+  2* WHERE CID='CUS04'
+SQL> /
+
+1 row deleted.
+
+SQL> SELECT *
+  2  FROM CUSTOMERS;
+
+CID   CNAME                    C_PHNO C_LOC                                                         
+----- -------------------- ---------- --------------------                                          
+CUS01 KAVERI               9980400900 HYD                                                           
+CUS02 MANOHITHA            7032666341 MUM                                                           
+CUS03 MANOHITHA            9949884958 HYD                                                           
+
+SQL> SPOOL OFF
